@@ -1,0 +1,29 @@
+@for(aboutData of aboutDatas ; track aboutData){
+    <section class="about-story" style="padding: 80px 8%;">
+
+      <div style="display: flex; align-items: center; gap: 50px; flex-wrap: wrap;">
+            <div style="flex: 1; min-width: 300px;">
+                <h2 class="section-title" style="text-align: right;">{{aboutData.title_about}}</h2>
+                <p>{{aboutData.p_about}}</p>
+            </div>
+            <div style="flex: 1; min-width: 300px;">
+                <img [src]="'http://localhost:3000/uploads/'+aboutData.icon_about"alt="فريق العمل" style="width: 100%; border-radius: 20px; box-shadow: 20px 20px 0 var(--secondary-color);">
+            </div>
+        </div>
+    </section>
+  }
+  @for(aboutFounder of aboutFounders ; track aboutFounder){
+    <section class="team" style="padding: 80px 8%; background: white;">
+        <h2 class="section-title">المؤسسون</h2>
+        <div class="services-grid">
+            <div class="service-card" style="text-align: center;">
+                <div style="width: 120px; height: 120px; background: #ddd; border-radius: 50%; margin: 0 auto 20px; overflow: hidden;">
+                    <img [src]="'http://localhost:3000/uploads/'+aboutFounder.icon_creater" alt="مؤسس" style="width:100%">
+                </div>
+                <h3>{{aboutFounder.name_creater}}</h3>
+                <p>{{aboutFounder.title_creater}}</p>
+            </div>
+  </div>
+</section>
+}
+

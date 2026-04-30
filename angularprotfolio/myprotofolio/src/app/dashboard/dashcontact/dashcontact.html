@@ -1,0 +1,77 @@
+
+        <main class="main-content">
+            <div class="fade-in">
+                <h1 style="text-align: right; margin-bottom: 30px;">تعديل معلومات الاتصال</h1>
+                <div class="content-card">
+                  <form  (ngSubmit)="submitall(updatecontacts)" #updatecontacts="ngForm" class="edit-form">
+                    <h3 style="text-align: right; color: var(--accent); margin-bottom: 20px;">البيانات الأساسية (الجانب الأيمن في الموقع)</h3>
+                    @for(dashcontact of dashContacts;track dashcontact ){
+
+                        <div class="edit-form-group">
+                            <label>العنوان الفعلي (مكتبنا الرئيسي)</label>
+                            <input type="text"  name="lc_bs"
+                        (focus)="setFocus('lc_bs')" [(ngModel)]="dashcontact.lc_bs" placeholder="{{dashcontact.lc_bs}}">
+                        </div>
+                            <div class="edit-form-group">
+                            <label>العنوان الرئيسي للتواصل</label>
+                            <input type="text"  name="title_bs"
+                        (focus)="setFocus('title_bs')" [(ngModel)]="dashcontact.title_bs" placeholder="{{dashcontact.title_bs}}">
+                            </div>
+                            <div class="edit-form-group">
+                            <label>محتوي  التواصل</label>
+                            <input type="text"  name="p_bs"
+                        (focus)="setFocus('p_bs')" [(ngModel)]="dashcontact.p_bs" placeholder="{{dashcontact.p_bs}}">
+                        </div>
+
+                        <div class="edit-form-group">
+                            <label>البريد الإلكتروني الرسمي</label>
+                            <input type="email" name="email_bs"
+                        (focus)="setFocus('email_bs')"[(ngModel)]="dashcontact.email_bs" placeholder="{{dashcontact.email_bs}}">
+                        </div>
+
+                        <div class="edit-form-group">
+                            <label>رقم الهاتف</label>
+                            <input type="text"  name="ph_bs"
+                        (focus)="setFocus('ph_bs')"[(ngModel)]="dashcontact.ph_bs" placeholder="{{dashcontact.ph_bs}}">
+                        </div>
+
+                        <hr style="margin: 30px 0; border: 0; border-top: 1px solid #eee;">
+
+                        <h3 style="text-align: right; color: var(--accent); margin-bottom: 20px;">روابط التواصل الاجتماعي</h3>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                            <div class="edit-form-group">
+                                <label>رابط Facebook</label>
+                                <input type="text" name="fb_bs"
+                        (focus)="setFocus('fb_bs')"[(ngModel)]="dashcontact.fb_bs" placeholder="{{dashcontact.fb_bs}}">
+                            </div>
+                            <div class="edit-form-group">
+                                <label>رابط LinkedIn</label>
+                                <input type="text" name="Li_bs"
+                        (focus)="setFocus('Li_bs')"[(ngModel)]="dashcontact.Li_bs" placeholder="{{dashcontact.Li_bs}}">
+                            </div>
+                            <div class="edit-form-group">
+                                <label>رابط Twitter (X)</label>
+                                <input type="text" name="tw_bs"
+                        (focus)="setFocus('tw_bs')"[(ngModel)]="dashcontact.tw_bs" placeholder="{{dashcontact.tw_bs}}">
+                            </div>
+                            <div class="edit-form-group">
+                                <label>رابط Instagram</label>
+                                <input type="text" name="in_bs"
+                        (focus)="setFocus('in_bs')"[(ngModel)]="dashcontact.in_bs" placeholder="{{dashcontact.in_bs}}">
+                            </div>
+                        </div>
+                      }
+                                @if (successMsg) {
+          <p [style.background]="successMsg.includes('خطأ') ? '#fee2e2' : '#dcfce7'"
+             [style.color]="successMsg.includes('خطأ') ? '#dc2626' : '#16a34a'"
+             style="text-align: center; padding: 10px; border-radius: 8px; margin-top: 15px;">
+            {{ successMsg }}
+          </p>
+        }
+                         <button type="button" (click)="submitall(updatecontacts)" class="btn-main" style="border: none; flex: 1;">تحديث معلومات الاتصال</button>
+                            <button type="button" (click)="submitOne(updatecontacts)" class="btn-outline" style="color: var(--text-muted) !important; border: 2px solid #eee;">إعادة تعيين</button>
+                    </form>
+                </div>
+            </div>
+        </main>

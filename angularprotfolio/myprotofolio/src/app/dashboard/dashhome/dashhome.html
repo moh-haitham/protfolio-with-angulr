@@ -1,0 +1,121 @@
+<main class="main-content">
+
+  <div class="fade-in">
+
+    <h1 style="text-align: right; margin-bottom: 10px;">تعديل محتوى الصفحة الرئيسية</h1>
+
+    <p style="text-align: right; color: var(--text-muted); margin-bottom: 30px;">تحكم في العناوين والنصوص والأزرار التي
+
+      تظهر في واجهة الموقع.</p>
+
+
+
+    <div class="content-card">
+
+      <form (ngSubmit)="submitall(updateproto)" #updateproto='ngForm'>
+
+        <h3
+
+          style="text-align: right; color: var(--primary); margin-bottom: 20px; border-right: 4px solid var(--accent); padding-right: 15px;">
+
+          قسم الواجهة (Hero Section)</h3>
+
+        @for(dashHome of dashHomes ; track dashHome){
+
+        <div class="edit-form-group">
+
+          <label>العنوان الرئيسي (الأبيض)</label>
+
+          <input type="text" name="title_home" (focus)="setFocus('title_home') " [(ngModel)]="dashHome.title_home"
+
+            placeholder="{{dashHome.title_home}}">
+
+        </div>
+
+
+
+
+
+        <div class="edit-form-group">
+
+          <label>الوصف القصير (تحت العنوان)</label>
+
+          <input type="text" name="p_home" (focus)="setFocus('p_home')" [(ngModel)]="dashHome.p_home"
+
+            placeholder="{{dashHome.p_home}}">
+
+        </div>
+
+
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+
+          <div class="edit-form-group">
+
+            <label>نص الزر الأول (الأساسي)</label>
+
+            <input type="text" name="btn_Service" (focus)="setFocus('btn_Service') " [(ngModel)]="dashHome.btn_Service"
+
+              placeholder="{{dashHome.btn_Service}}">
+
+          </div>
+
+          <div class="edit-form-group">
+
+            <label>نص الزر الثاني (الشفاف)</label>
+
+            <input type="text" name="btn_About" (focus)="setFocus('btn_About')" [(ngModel)]="dashHome.btn_About"
+
+              placeholder="{{dashHome.btn_About}}">
+
+          </div>
+
+        </div>
+
+      }
+
+
+
+        <hr style="margin: 40px 0; border: 0; border-top: 1px solid #eee;">
+
+        @if (successMsg) {
+
+        <p [style.background]="successMsg.includes('خطأ') ? '#fee2e2' : '#dcfce7'"
+
+          [style.color]="successMsg.includes('خطأ') ? '#dc2626' : '#16a34a'"
+
+          style="text-align: center; padding: 10px; border-radius: 8px; margin-top: 15px;">
+
+          {{ successMsg }}
+
+        </p>
+
+        }
+
+
+
+
+
+        <div style="margin-top: 40px; display: flex; gap: 15px;">
+
+          <button type="button" (click)="submitall(updateproto)" class="btn-main" style="border: none; flex: 1;">تحديث
+
+            الصفحة الرئيسية</button>
+
+          <button type="button" (click)="submitOne(updateproto)" class="btn-outline"
+
+            style="color: var(--text-muted) !important; border: 2px solid #eee;">إعادة تعيين</button>
+
+        </div>
+
+
+
+      </form>
+
+
+
+    </div>
+
+  </div>
+
+</main>

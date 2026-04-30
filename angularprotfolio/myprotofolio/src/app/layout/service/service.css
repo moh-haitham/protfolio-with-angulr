@@ -1,0 +1,88 @@
+/* ==========================================================================
+   1. قسم الخدمات (Services) - للأيقونات الصغيرة
+   ========================================================================== */
+
+/* الكارت الخاص بالخدمة */
+.service-card {
+    background: #fff;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+}
+
+/* تنسيق الأيقونة (PNG المرفوعة) */
+.service-card img {
+    width: 60px;            /* عرض ثابت ومناسب للأيقونة */
+    height: 60px;           /* طول ثابت */
+    object-fit: contain;    /* أهم خاصية: تمنع مط الصورة وتحافظ على أبعادها */
+    margin: 0 auto 20px;    /* التوسيط التلقائي ومسافة من الأسفل */
+    display: block;
+}
+
+.service-card h3 {
+    font-size: 1.25rem;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.service-card p {
+    color: #666;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+
+/* ==========================================================================
+   2. قسم المعرض (Portfolio/Gallery) - لصور المشاريع الكبيرة
+   ========================================================================== */
+
+/* كارت المشروع في المعرض */
+.gall-card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease;
+}
+
+.gall-card:hover {
+    transform: translateY(-5px);
+}
+
+/* الحاوية التي تحتوي على صورة المشروع */
+.gall-card .img-container {
+    width: 100%;
+    height: 250px;          /* الطول المخصص لعرض المشروع */
+    background-color: #f8f9fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;       /* يمنع خروج الصورة عن الإطار */
+}
+
+/* تنسيق صورة المشروع نفسها */
+.gall-card .img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;      /* يملأ المساحة بالكامل بشكل احترافي وبدون مط */
+    display: block;
+}
+
+/* تفاصيل المشروع تحت الصورة */
+.gall-card .content {
+    padding: 20px;
+    text-align: right;
+}
+
+.gall-card h3 {
+    color: #007bff; /* أو اللون الـ accent بتاعك */
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.gall-card p {
+    color: #555;
+    font-size: 0.95rem;
+}

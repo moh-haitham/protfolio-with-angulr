@@ -1,0 +1,87 @@
+<main class="main-content">
+  <div *ngIf="successMsg" class="status-toast">{{ successMsg }}</div>
+
+  <style>
+    :host {
+      --primary: #0f172a;
+      --accent: #3b82f6;
+      --bg-card: #f8fafc;
+    }
+    .main-content { direction: rtl; padding: 25px; font-family: sans-serif; }
+    .content-card { background: white; padding: 30px; border-radius: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+    .section-title { color: var(--primary); border-right: 4px solid var(--accent); padding-right: 15px; margin: 0; }
+    .grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 20px; }
+    .item-card { background: var(--bg-card); padding: 20px; border-radius: 15px; border: 1px solid #e2e8f0; position: relative; }
+    .edit-form-group { margin-bottom: 15px; }
+    .edit-form-group label { display: block; margin-bottom: 5px; font-weight: bold; color: #475569; }
+    .edit-form-group input, .edit-form-group textarea { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; }
+    .file-input-box { background: #fff; border: 1px dashed #3b82f6; padding: 10px; border-radius: 8px; text-align: center; cursor: pointer; }
+    .btn-save { background: var(--primary); color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; width: 100%; margin-top: 10px; }
+    .btn-add { background: #10b981; color: white; border: none; padding: 8px 15px; border-radius: 8px; cursor: pointer; }
+    .btn-delete { position: absolute; left: 10px; top: 10px; background: #fee2e2; color: #ef4444; border: none; padding: 4px 10px; border-radius: 5px; cursor: pointer; }
+    .status-toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: #10b981; color: white; padding: 12px 30px; border-radius: 50px; z-index: 1000; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+  </style>
+
+  <div class="fade-in">
+    <h1 style="text-align: right; color: var(--primary);">إدارة الخدمات والمشاريع | TechnoSave</h1>
+    <p style="text-align: right; color: #64748b; margin-bottom: 30px;">تحكم كامل في الخدمات المعروضة ومعرض أعمال الشركة.</p>
+
+    <div class="content-card">
+      <form [formGroup]="ServicePageForm">
+
+        <!-- قسم الخدمات -->
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <h3 class="section-title">الخدمات (ماذا نقدم؟)</h3>
+          <button type="button" (click)="addServiceToForm()" class="btn-add">+ إضافة خدمة</button>
+        </div>
+
+        <div formArrayName="services" class="grid-container">
+          <div *ngFor="let s of servicesArray.controls; let i = index" [formGroupName]="i" class="item-card">
+            <button type="button" (click)="deleteService(i)" class="btn-delete">حذف</button>
+            <div class="edit-form-group">
+              <label>عنوان الخدمة</label>
+              <input type="text" formControlName="name_project">
+            </div>
+            <div class="edit-form-group">
+              <label>وصف الخدمة</label>
+              <textarea rows="2" formControlName="descrip_project"></textarea>
+            </div>
+            <div class="edit-form-group">
+              <label>أيقونة الخدمة</label>
+              <input type="file" (change)="onFileChange($event, i, 'service')" class="file-input-box">
+            </div>
+            <button type="button" (click)="saveService(i)" class="btn-save">💾 حفظ التعديل</button>
+          </div>
+        </div>
+
+        <hr style="margin: 50px 0; border: 0; border-top: 2px dashed #e2e8f0;">
+
+        <!-- قسم معرض الأعمال -->
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <h3 class="section-title">معرض الأعمال (المشاريع)</h3>
+          <button type="button" (click)="addGalleryToForm()" class="btn-add" style="background: var(--accent);">+ إضافة مشروع</button>
+        </div>
+
+        <div formArrayName="gallery" class="grid-container">
+          <div *ngFor="let g of galleryArray.controls; let i = index" [formGroupName]="i" class="item-card">
+            <button type="button" (click)="deleteGallery(i)" class="btn-delete">حذف</button>
+            <div class="edit-form-group">
+              <label>عنوان المشروع</label>
+              <input type="text" formControlName="title_gal">
+            </div>
+            <div class="edit-form-group">
+              <label>وصف المشروع</label>
+              <textarea rows="2" formControlName="desc_gal"></textarea>
+            </div>
+            <div class="edit-form-group">
+              <label>صورة المشروع</label>
+              <input type="file" (change)="onFileChange($event, i, 'gallery')" class="file-input-box">
+            </div>
+            <button type="button" (click)="saveGallery(i)" class="btn-save" style="background: var(--accent);">💾 حفظ التعديل</button>
+          </div>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</main>

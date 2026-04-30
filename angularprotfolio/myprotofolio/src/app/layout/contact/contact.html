@@ -1,0 +1,81 @@
+<style>
+  :root { --primary: #0f172a; --accent: #3b82f6; --section-bg: #f8fafc; }
+  .contact-section { min-height: 80vh; padding: 80px 10%; background: var(--section-bg); direction: rtl; }
+  .contact-container { display: grid; grid-template-columns: 1fr 1.5fr; background: white; border-radius: 30px; overflow: hidden; box-shadow: 0 25px 50px rgba(0,0,0,0.1); }
+  .info-side { background: var(--primary); color: white; padding: 60px; display: flex; flex-direction: column; justify-content: center; }
+  .form-side { padding: 60px; }
+  .form-group { display: flex; flex-direction: column; gap: 20px; }
+  .input-field { background: #f8fafc; border: 2px solid #edf2f7; padding: 15px; border-radius: 12px; width: 100%; transition: 0.3s; }
+  .input-field:focus { border-color: var(--accent); outline: none; background: white; }
+  .msg { color: #ef4444; font-size: 0.85rem; margin-top: 5px; display: block; }
+  .success-msg { color: #10b981; background: #ecfdf5; padding: 15px; border-radius: 12px; border: 1px solid #10b981; text-align: center; margin-bottom: 20px; }
+  .submit-btn { border: none; padding: 18px; font-size: 1.1rem; margin-top: 10px; background: var(--primary); color: white; border-radius: 12px; cursor: pointer; transition: 0.3s; font-weight: bold; }
+  .submit-btn:hover { background: var(--accent); transform: translateY(-3px); }
+</style>
+
+<section class="contact-section">
+    <div class="contact-container">
+        @for(basicsdata of basicsdatas ;track basicsdata){
+        <div class="info-side">
+            <h2 style="color: white; text-align: right; font-size: 2.2rem; margin-bottom: 20px;">{{ basicsdata.title_bs }}</h2>
+            <p style="text-align: right; opacity: 0.8; margin-bottom: 40px;">{{ basicsdata.p_bs }}</p>
+
+            <div style="margin-bottom: 25px; text-align: right;">
+                <div style="color: var(--accent); font-weight: bold; margin-bottom: 5px;">📍 مكتبنا الرئيسي</div>
+                <p>{{ basicsdata.lc_bs }}</p>
+            </div>
+
+            <div style="margin-bottom: 25px; text-align: right;">
+                <div style="color: var(--accent); font-weight: bold; margin-bottom: 5px;">📧 البريد الإلكتروني</div>
+                <p>{{ basicsdata.email_bs }}</p>
+            </div>
+
+            <div style="text-align: right;">
+                <div style="color: var(--accent); font-weight: bold; margin-bottom: 5px;">📞 رقم الهاتف</div>
+                <p dir="ltr">{{ basicsdata.ph_bs }}</p>
+            </div>
+
+            <div style="margin-top: 50px; display: flex; gap: 20px; justify-content: flex-start;">
+      <a [href]="basicsdata.fb_bs" class="social-link">FB</a>
+    <a [href]="basicsdata.in_bs" class="social-link">IN</a>
+    <a [href]="basicsdata.tw_bs" class="social-link">TW</a>
+    <a [href]="basicsdata.Li_bs" class="social-link">Li</a>
+    </div>
+        </div>
+
+        <div class="form-side">
+            @if(displayMSG && msg.includes('بنجاح')){
+                <div class="success-msg">{{ msg }}</div>
+            }
+            <form (ngSubmit)="onSubmit(myForm)" #myForm="ngForm" class="form-group">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div>
+                        <label style="display: block; margin-bottom: 8px; font-weight: 600;">الاسم الكامل</label>
+                        <input type="text" placeholder="مثال: أحمد محمد" name="fullname" ngModel required #fullname="ngModel" class="input-field">
+                        @if(fullname.touched && fullname.invalid){ <span class="msg">* الاسم مطلوب</span> }
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 8px; font-weight: 600;">البريد الإلكتروني</label>
+                        <input type="email" placeholder="name@company.com" name="email" ngModel required #email="ngModel" pattern="^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$" class="input-field">
+                        @if(email.touched && email.invalid){ <span class="msg">* بريد غير صالح</span> }
+                    </div>
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 8px; font-weight: 600;">نوع الخدمة المطلوبة</label>
+                    <select required name="selectserv" ngModel #selectserv="ngModel" class="input-field">
+                        <option value="تطوير برمجيات">تطوير برمجيات</option>
+                        <option value="أمن سيبراني">أمن سيبراني</option>
+                        <option value="استشارات تقنية">استشارات تقنية</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 8px; font-weight: 600;">رسالتك</label>
+                    <textarea placeholder="اشرح لنا باختصار ما تحتاجه..." required name="askhelp" ngModel #askhelp="ngModel" rows="5" class="input-field" style="resize: none;"></textarea>
+                </div>
+                @if (displayMSG && !msg.includes('بنجاح')) { <p class="msg">{{msg}}</p> }
+                <button type="submit" class="submit-btn">إرسال طلب الاستشارة</button>
+            </form>
+        </div>
+        }
+    </div>
+</section>

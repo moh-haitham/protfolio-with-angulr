@@ -1,0 +1,17 @@
+.navbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 10%; background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 1000;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.nav-links { display: flex; list-style: none; gap: 30px; }
+.nav-links a {
+    text-decoration: none; color: var(--text-main); font-weight: 600;
+    transition: 0.3s; position: relative;
+}
+.nav-links a:hover { color: var(--accent); }
+
+/* Logo Style */
+.logo { font-weight: 700; font-size: 1.5rem; color: var(--primary); }
+.logo span { color: var(--accent); }

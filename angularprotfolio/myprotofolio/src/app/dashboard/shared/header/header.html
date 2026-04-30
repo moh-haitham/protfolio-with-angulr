@@ -1,0 +1,16 @@
+  <nav class="sidebar">
+            <h2>Technosafe</h2>
+            <ul class="sidebar-nav">
+                <li><a routerLink="admin" routerLinkActive="active">الرئيسية (الإحصائيات)</a></li>
+                <hr style="border-color: rgba(255,255,255,0.1); margin: 15px 0;">
+                <li><a [routerLink]="['dashhome']" routerLinkActive="active">تعديل الرئيسية</a></li>
+                <li><a [routerLink]="['dashabout']" routerLinkActive="active">تعديل من نحن</a></li>
+                <li><a [routerLink]="['dashservice']" routerLinkActive="active">تعديل خدماتنا</a></li>
+                <li><a [routerLink]="['dashcontact']" routerLinkActive="active">تعديل تواصل معنا</a></li>
+                <li><a [routerLink]="['headefooter']" routerLinkActive="active">تعديل الهيدر و الفوتر </a></li>
+                <li style="margin-top: 50px;">
+                    <a [routerLink]="['proto']" target="_blank" style="color: var(--accent); border: 1px solid var(--accent); text-align: center;">عرض الموقع</a>
+                </li>
+            </ul>
+        </nav>
+

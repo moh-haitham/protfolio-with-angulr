@@ -1,0 +1,283 @@
+<main class="main-content">
+  <!-- رسالة التنبيه العائمة -->
+  <div *ngIf="successMsg" class="status-toast">{{ successMsg }}</div>
+
+  <style>
+    /* المتغيرات الأساسية للهوية البصرية */
+    :host {
+      --primary: #0f172a; /* كحلي غامق - Deep Blue */
+      --accent: #3b82f6;  /* أزرق مشرق - Accent */
+      --text-dark: #334155;
+      --bg-light: #f8fafc;
+      --white: #ffffff;
+    }
+
+    .main-content {
+      direction: rtl;
+      padding: 20px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .page-title {
+      text-align: right;
+      color: var(--primary);
+      font-weight: 800;
+      margin-bottom: 30px;
+      font-size: 1.8rem;
+    }
+
+    .content-card {
+      background: var(--white);
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+      border: 1px solid #e2e8f0;
+    }
+
+    .section-header {
+      color: var(--primary);
+      border-right: 5px solid var(--accent);
+      padding-right: 15px;
+      margin-bottom: 25px;
+      font-size: 1.4rem;
+    }
+
+    .edit-form-group {
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .edit-form-group label {
+      font-weight: 600;
+      color: var(--text-dark);
+      text-align: right;
+    }
+
+    .custom-textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 1rem;
+      transition: border-color 0.3s;
+      resize: vertical;
+    }
+
+    .custom-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .file-input {
+      padding: 10px;
+      background: #f1f5f9;
+      border: 2px dashed #cbd5e1;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .btn-save-main {
+      background: var(--primary);
+      color: white;
+      padding: 12px 35px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+
+    .btn-save-main:hover {
+      background: #1e293b;
+      transform: translateY(-2px);
+    }
+
+    .section-divider {
+      margin: 40px 0;
+      border: 0;
+      border-top: 2px solid #f1f5f9;
+    }
+
+    .header-with-action {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .btn-add {
+      background: #10b981;
+      color: white;
+      padding: 8px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .founders-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    .founder-card {
+      background: var(--bg-light);
+      border: 1px solid #e2e8f0;
+      border-radius: 15px;
+      padding: 25px;
+      position: relative;
+      transition: transform 0.3s;
+    }
+
+    .founder-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+
+    .btn-delete-small {
+      position: absolute;
+      left: 15px;
+      top: 15px;
+      background: #fee2e2;
+      color: #ef4444;
+      border: none;
+      padding: 4px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .founder-info p {
+      margin: 8px 0;
+      text-align: right;
+    }
+
+    .btn-edit-outline {
+      width: 100%;
+      margin-top: 15px;
+      padding: 10px;
+      background: transparent;
+      border: 2px solid var(--accent);
+      color: var(--accent);
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-save-founder {
+      width: 100%;
+      margin-top: 15px;
+      padding: 10px;
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .edit-mode input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+    }
+
+    .status-toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #10b981;
+      color: white;
+      padding: 12px 40px;
+      border-radius: 50px;
+      z-index: 1000;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      animation: slideDown 0.4s ease-out;
+    }
+
+    @keyframes slideDown {
+      from { top: -50px; opacity: 0; }
+      to { top: 20px; opacity: 1; }
+    }
+
+    @media (max-width: 768px) {
+      .founders-grid { grid-template-columns: 1fr; }
+      .header-with-action { flex-direction: column; gap: 15px; align-items: flex-start; }
+    }
+  </style>
+
+  <div class="fade-in">
+    <h1 class="page-title">إدارة محتوى "من نحن" | TechnoSave</h1>
+
+    <div class="content-card">
+      <form [formGroup]="AboutPageForms">
+
+        <h3 class="section-header">قسم القصة والرؤية</h3>
+
+        <div class="edit-form-group">
+          <label>نص القصة (الرسالة التعريفية)</label>
+          <textarea rows="4" formControlName="p_about" class="custom-textarea"></textarea>
+        </div>
+
+        <div class="edit-form-group">
+          <label>صورة القسم الرئيسية</label>
+          <input type="file" (change)="onAboutFileChange($event)" class="file-input">
+        </div>
+
+        <div style="text-align: left; margin-top: 15px;">
+          <button type="button" (click)="saveStory()" class="btn-save-main">
+            💾 حفظ ونشر القصة
+          </button>
+        </div>
+
+        <hr class="section-divider">
+
+        <div class="header-with-action">
+          <h3 class="section-header">فريق العمل والمؤسسين</h3>
+          <button type="button" (click)="addFounder()" class="btn-add">+ إضافة مؤسس جديد</button>
+        </div>
+
+        <div formArrayName="founders" class="founders-grid">
+          <div *ngFor="let founder of foundersArray.controls; let i = index"
+               [formGroupName]="i" class="founder-card">
+
+            <button type="button" (click)="removeFounder(i)" class="btn-delete-small">حذف</button>
+
+            <!-- وضع العرض -->
+            <div *ngIf="editingFounderIndex !== i" class="view-mode">
+              <div class="founder-info">
+                <p><strong>الاسم:</strong> {{ founder.get('name_creater')?.value }}</p>
+                <p><strong>الوظيفة:</strong> {{ founder.get('title_creater')?.value }}</p>
+              </div>
+              <button type="button" (click)="enableEdit(i)" class="btn-edit-outline">✏️ تعديل البيانات</button>
+            </div>
+
+            <!-- وضع التعديل -->
+            <div *ngIf="editingFounderIndex === i" class="edit-mode">
+              <div class="edit-form-group">
+                <label>الاسم</label>
+                <input type="text" formControlName="name_creater">
+              </div>
+              <div class="edit-form-group">
+                <label>المسمى الوظيفي</label>
+                <input type="text" formControlName="title_creater">
+              </div>
+              <div class="edit-form-group">
+                <label>تغيير الصورة</label>
+                <input type="file" (change)="onFounderFileChange($event, i)">
+              </div>
+              <button type="button" (click)="saveFounder(i)" class="btn-save-founder">💾 تحديث السيرفر</button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</main>

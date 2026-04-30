@@ -1,0 +1,41 @@
+@for(ServiceList of ServiceLists ;track ServiceList){
+    <section class="services">
+        <h2 class="section-title">ماذا نقدم؟</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <img [src]="'http://localhost:3000/uploads/'+ServiceList.icon_project" alt="">
+                <h3>{{ServiceList.name_project}}</h3>
+                <p>{{ServiceList.descrip_project}}</p>
+            </div>
+        </div>
+
+    </section>
+  }
+  @for (gallList of gallLists; track gallList) {
+
+    <section class="portfolio" style="padding: 80px 10%; background: #fff;">
+    <h2 class="section-title">معرض أعمالنا</h2>
+    <p style="text-align: center; color: var(--text-muted); margin-bottom: 50px;">مشاريع نفخر بتنفيذها بأعلى معايير الجودة</p>
+
+    <div class="services-grid">
+    <div class="gall-card" style="padding: 0; overflow: hidden; text-align: right; background: #fff; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08);">
+
+        <div class="img-container"  >
+            <img [src]="'http://localhost:3000/uploads/'+gallList.icon_gal"
+                 style="max-width: 100%; max-height: 100%; object-fit: contain;">
+        </div>
+
+        <div  class="content" >
+            <h3 style="text-align: right; color: var(--accent); margin-bottom: 10px; font-weight: bold;">
+                {{gallList.title_gal}}
+            </h3>
+            <p style="font-size: 0.95rem; color: #555; line-height: 1.6;">
+                {{gallList.desc_gal}}
+            </p>
+        </div>
+    </div>
+</div>
+
+
+</section>
+}

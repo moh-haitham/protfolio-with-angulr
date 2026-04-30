@@ -1,0 +1,8 @@
+footer {
+    padding: 20px 8%;
+    background: #f8fafc;
+    text-align: center;
+    border-top: 1px solid #e2e8f0;
+}
+footer p { color: var(--text-muted); font-size: 0.9rem; }
+footer a { text-decoration: none; color: #cbd5e1; font-size: 0.8rem; margin-top: 10px; display: inline-block; }

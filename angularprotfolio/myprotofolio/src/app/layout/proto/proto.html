@@ -1,0 +1,18 @@
+
+
+    <section class="hero">
+        <div class="hero-content">
+          @for(protoData of protoDatas; track protoData){
+            <h1> <span>{{protoData.title_home}}</span></h1>
+            <p>{{protoData.p_home}}</p>
+            <div class="hero-btns">
+    <a [routerLink]="['/service']" class="btn-main">{{protoData.btn_Service}}</a>
+    <a [routerLink]="['/about']" class="btn-outline">{{protoData.btn_About}}</a>
+
+  </div>
+          }
+</div>
+
+    </section>
+<!-- [routerLink]="['/service']" عملنا كده علشان يرجع للabsolute path  /service
+ مش relativepath /proto/service-->
